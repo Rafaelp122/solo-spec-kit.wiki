@@ -21,6 +21,8 @@ Você **não** precisa ler tudo antes de programar. Siga o nível do seu projeto
 
 | Termo | Explicação simples |
 | --- | --- |
+| **Agent Skill (`SKILL.md`)** | Guia modular em `.agents/skills/<nome>/SKILL.md` que a IA carrega sob demanda para executar tarefas específicas (criar Issue, spec, ADR, contrato de dados ou revisar Gate 6). |
+| **`AGENTS.md`** | Arquivo na raiz com regras do projeto lido automaticamente por agentes de IA (Antigravity, Codex, Gemini CLI, Cursor, Copilot CLI). |
 | **API** | Interface que permite um sistema conversar com outro pela rede (ex.: o app pedir dados ao servidor). |
 | **Boilerplate** | Código repetitivo pronto que você copia para começar um projeto com um framework. Este kit **não** traz código/boilerplate — só documentação. |
 | **CLI / `justfile`** | CLI é programa usado no terminal; `justfile` é um arquivo de atalhos de comando executado com `just` (ex.: `just new-adr "Banco"`). |

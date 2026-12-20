@@ -6,6 +6,8 @@
 | --- | --- | --- |
 | **80/20 (Heurística)** | Priorizar os ~20% de esforço que entregam ~80% do valor real. | [Domínio e Fatiamento](Dominio-e-Fatiamento#heurística-8020) |
 | **ADR** | Registro curto de uma decisão técnica difícil de desfazer e seu porquê. | [Arquitetura e ADRs](Arquitetura-e-ADRs#adr) |
+| **Agent Skill (`SKILL.md`)** | Guia sob demanda em `.agents/skills/` para orientar agentes de IA no fluxo do kit. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
+| **`AGENTS.md`** | Arquivo de regras do projeto lido automaticamente por agentes de IA. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **Amnésia arquitetural** | Esquecer meses depois por que uma regra ou escolha técnica foi feita. | [Fundamentos e Escopo](Fundamentos-e-Escopo#amnésia-arquitetural) |
 | **API** | Interface para sistemas trocarem dados pela rede. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **append-only** | Histórico onde só se adiciona novo registro (nunca apaga/reescreve aceitos). | [Arquitetura e ADRs](Arquitetura-e-ADRs#ciclo-de-status-e-append-only) |
