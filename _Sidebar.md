@@ -14,4 +14,6 @@
 ### Repositório
 
 - [Voltar ao `solo-spec-kit`](https://github.com/Rafaelp122/solo-spec-kit)
+- [`AGENTS.md`](https://github.com/Rafaelp122/solo-spec-kit/blob/main/AGENTS.md)
 - [`PLAYBOOK.md`](https://github.com/Rafaelp122/solo-spec-kit/blob/main/PLAYBOOK.md)
+- [Exemplo `mini-pedidos`](https://github.com/Rafaelp122/solo-spec-kit/tree/main/docs/examples/mini-pedidos)

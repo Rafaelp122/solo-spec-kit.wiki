@@ -17,7 +17,7 @@ Termos usados para planejar um projeto solo sem cair em documentação infinita 
 ## Timebox
 - **O que é:** limite rígido de tempo reservado para uma tarefa; quando o relógio zera, você para e decide com o que tem.
 - **Exemplo:** "vou gastar no máximo 45 minutos preenchendo a visão e depois paro".
-- **Onde aparece no kit:** `PLAYBOOK.md`, `docs/01-VISION.md`, `.github/ISSUE_TEMPLATE/spike.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md`, `docs/01-VISION.md`, `.github/ISSUE_TEMPLATE/spike.yml`.
 - **Quando usar:** sempre que houver risco de procrastinar planejando ou pesquisando.
 
 ## Scope Creep
@@ -53,7 +53,7 @@ Termos usados para planejar um projeto solo sem cair em documentação infinita 
 ## Critério de Sucesso / Fit Criterion
 - **O que é:** número ou condição objetiva que prova se o projeto atingiu o objetivo (no método *Volere*, todo requisito tem um *Fit Criterion* mensurável).
 - **Exemplo:** em vez de "o relatório precisa ser rápido", escreva "gerar o PDF de 100 páginas em até 10 segundos".
-- **Onde aparece no kit:** `docs/01-VISION.md`, `checklists/quality-gates.md`.
+- **Onde aparece no kit:** `docs/01-VISION.md` (linguagem direta), `PLAYBOOK.md` (referência teórica *Volere*).
 - **Quando usar:** na Etapa 1 para metas e na Etapa 4/5 para requisitos.
 
 ## Blastoff
@@ -71,7 +71,7 @@ Termos usados para planejar um projeto solo sem cair em documentação infinita 
 ## Lean Inception / ENFN
 - **O que é:** *Lean Inception* é um método brasileiro (Paulo Caroli) para alinhar um produto mínimo em poucos dias; **ENFN** é a matriz **É / Não É / Faz / Não Faz** usada nele.
 - **Exemplo:** "É: um agendador simples para barbearia. Não é: um ERP financeiro completo. Faz: marcar horário. Não faz: emitir nota fiscal."
-- **Onde aparece no kit:** `docs/01-VISION.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (créditos do método); `docs/01-VISION.md` aplica a matriz diretamente em português simples.
 - **Quando usar:** excelente quando a ideia ainda está nebulosa — solo, leva 10 minutos.
 
 ## MVP
@@ -94,7 +94,7 @@ Termos usados para planejar um projeto solo sem cair em documentação infinita 
 
 ## User Story Mapping
 - **O que é:** técnica visual (Jeff Patton) que coloca a *Espinha Dorsal* na horizontal e as entregas/variações embaixo, separando o MVP do resto com uma linha de corte.
-- **Exemplo:** a tabela de `docs/03-ROADMAP.md` é a versão textual simples de um Story Map.
+- **Exemplo:** a tabela de `docs/03-ROADMAP.md` é a versão textual simples de um Story Map — **sem coluna `Status`** (o status de execução vive exclusivamente nas GitHub Issues para evitar duplicação).
 - **Onde aparece no kit:** `docs/03-ROADMAP.md`, `PLAYBOOK.md`.
 - **Quando usar:** Nível 2 e 3, para enxergar o produto inteiro antes de sair codificando.
 
@@ -107,7 +107,7 @@ Termos usados para planejar um projeto solo sem cair em documentação infinita 
 ## Riscos e Premissas
 - **O que é:** **Premissa** é algo que você está assumindo como verdade sem ter provado ainda; **Risco** é algo que pode dar errado e atrapalhar o projeto.
 - **Exemplo:** Premissa: "a API do banco libera dados gratuitamente". Risco: "ela exigir aprovação comercial de 30 dias".
-- **Onde aparece no kit:** `docs/01-VISION.md`, `.github/ISSUE_TEMPLATE/spike.md`.
+- **Onde aparece no kit:** `docs/01-VISION.md`, `.github/ISSUE_TEMPLATE/spike.yml`.
 - **Quando usar:** na Etapa 1 — se uma premissa for crítica, teste cedo com um *Spike*.
 
 ## Quality Gate
@@ -119,5 +119,5 @@ Termos usados para planejar um projeto solo sem cair em documentação infinita 
 ## CI/CD
 - **O que é:** *Continuous Integration / Continuous Delivery* — automações que rodam testes e publicam o sistema automaticamente quando você envia código para o GitHub.
 - **Exemplo:** rodar os testes toda vez que alguém abre um *Pull Request*.
-- **Onde aparece no kit:** `README.md` (citado em *Fora do Escopo*: a v0.1 do template não inclui pipelines complexas de CI/CD).
+- **Onde aparece no kit:** `README.md` (na v0.2, o kit inclui validação local leve via `just check`, mas mantém pipelines complexas de CI/CD fora do escopo).
 - **Quando usar:** quando seu projeto já tiver código e testes rodando; não é obrigatório para começar a documentar.

@@ -17,7 +17,7 @@ Termos usados para escrever exatamente o que o sistema deve fazer, sem ambiguida
 ## Example Mapping
 - **O que é:** técnica simples (Matt Wynne) que organiza uma funcionalidade em 4 tipos de "cartões": **Amarelo** (história/fatia), **Azul** (regras), **Verde** (exemplos concretos) e **Vermelho** (perguntas sem resposta).
 - **Exemplo:** antes de programar desconto, liste a regra (azul), 2 exemplos com números reais (verde) e uma dúvida como "vale com frete grátis?" (vermelho).
-- **Onde aparece no kit:** `docs/specs/_template-feature.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (créditos); `docs/specs/_template-feature.md` traz a lista *Perguntas em Aberto* diretamente em PT-BR.
 - **Quando usar:** quando a fatia tiver regras fáceis de interpretar errado. Muitos cartões vermelhos = não comece a codificar ainda!
 
 ## BDD
@@ -29,13 +29,13 @@ Termos usados para escrever exatamente o que o sistema deve fazer, sem ambiguida
 ## Gherkin
 - **O que é:** formato de texto estruturado em português ou inglês para escrever exemplos de comportamento: `Funcionalidade`, `Regra`, `Cenário`, `Dado` (situação inicial), `Quando` (ação) e `Então` (resultado esperado). Em inglês: `Feature`, `Rule`, `Scenario`, `Given`, `When`, `Then`.
 - **Exemplo:** *Dado que o carrinho tem R$ 100 / Quando aplico cupom de 10% / Então o total vira R$ 90*.
-- **Onde aparece no kit:** `docs/specs/_template-feature.md`, `.github/ISSUE_TEMPLATE/vertical-slice.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `docs/specs/_template-feature.md`, `.github/ISSUE_TEMPLATE/vertical-slice.yml`, `PLAYBOOK.md`.
 - **Quando usar:** nas fatias não triviais da Etapa 4 (também funciona sem nenhuma ferramenta extra — só para pensar com clareza!).
 
 ## Heurística "1922"
 - **O que é:** dica de redação de cenários Gherkin: imagine explicar a regra para alguém em **1922**, quando não existiam botões, menus ou telas digitais — descreva o **negócio**, não cliques.
 - **Exemplo:** em vez de *"Quando clico no botão azul Enviar"*, escreva *"Quando solicito o cancelamento do pedido"*.
-- **Onde aparece no kit:** `docs/specs/_template-feature.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (créditos); `docs/specs/_template-feature.md` aplica a regra em português simples (*"nunca cliques ou telas"*).
 - **Quando usar:** sempre que escrever cenários — assim a spec não quebra se você mudar o layout da tela.
 
 ## UI
@@ -65,7 +65,7 @@ Termos usados para escrever exatamente o que o sistema deve fazer, sem ambiguida
 ## RuleSpeak e Invariante Declarativa
 - **O que é:** **Invariante declarativa** é uma verdade de negócio que sempre vale, escrita sem dizer *como* programar passo a passo. **RuleSpeak** (Ronald G. Ross) é um estilo padronizado de escrever essas frases (sem versão oficial em PT na pesquisa de referência, adaptado aqui).
 - **Exemplo:** *"Um pedido cancelado não pode receber estorno parcial."*
-- **Onde aparece no kit:** `docs/specs/_template-rules-dmn.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (créditos); `docs/specs/_template-rules-dmn.md` usa o título direto *Regras Declarativas*.
 - **Quando usar:** quando uma regra atravessa várias telas ou fluxos.
 
 ## DMN v1.6 e Hit Policy
@@ -73,13 +73,13 @@ Termos usados para escrever exatamente o que o sistema deve fazer, sem ambiguida
   - `Unique`: **só uma** linha pode bater (sem sobreposição).
   - `Priority`: se mais de uma bater, vence a de **maior prioridade** declarada (preferível a `First`, que depende só da ordem visual da linha).
 - **Exemplo:** tabela com colunas `Plano | Atraso | Desconto` para evitar vários `if/else` escondidos no texto.
-- **Onde aparece no kit:** `docs/specs/_template-rules-dmn.md`, `PLAYBOOK.md`, `README.md`.
+- **Onde aparece no kit:** `docs/specs/_template-rules-dmn.md` (crie via `just new-dmn "Política"`), `PLAYBOOK.md`, `README.md`.
 - **Quando usar:** quando você tentar explicar uma regra em texto corrido e perceber que virou um nó de "se isso e não aquilo, exceto...".
 
 ## RTM (e RTM viva)
 - **O que é:** *Requirements Traceability Matrix* — tabela ligando cada requisito ao teste que comprova que ele funciona. Em projetos solo, sua **suíte de testes automatizados** vira uma **RTM viva** (sem planilha manual separada).
 - **Exemplo:** um teste chamado `test_rejeita_cupom_expirado` comprova diretamente a regra `BR-04`.
-- **Onde aparece no kit:** `checklists/quality-gates.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (conceito); `checklists/quality-gates.md` cobra diretamente *"testes automatizados verdes + `just check`"*.
 - **Quando usar:** Etapa 6 — nunca mantenha planilha manual só para rastrear testes.
 
 ## UAT
@@ -91,13 +91,13 @@ Termos usados para escrever exatamente o que o sistema deve fazer, sem ambiguida
 ## DoD
 - **O que é:** *Definition of Done* (*Definição de Pronto*) — lista curta do que precisa estar feito para considerar uma fatia realmente concluída.
 - **Exemplo:** "testes passam + glossário atualizado + sem perguntas bloqueantes".
-- **Onde aparece no kit:** `.github/ISSUE_TEMPLATE/vertical-slice.md`.
+- **Onde aparece no kit:** `.github/ISSUE_TEMPLATE/vertical-slice.yml` e `.github/PULL_REQUEST_TEMPLATE.md` (inclui `just check`).
 - **Quando usar:** no fechamento de cada Issue/fatia.
 
 ## INCOSE GtWR v4
 - **O que é:** *Guide to Writing Requirements* (versão 4, 2023) — guia internacional de boas práticas para escrever requisitos claros. O kit extrai 3 regras rápidas (**R1** frase estruturada/atômica, **R19** evitar `e/ou`, **R24** evitar pronomes vagos como *isso/ele*) e a lista de **palavras proibidas** (*rápido, intuitivo, adequado, fácil, escalável* etc.).
 - **Exemplo:** trocar *"sistema rápido"* por *"resposta em até 500 ms"*.
-- **Onde aparece no kit:** `checklists/quality-gates.md`, `PLAYBOOK.md`, `README.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (créditos e códigos `R1`/`R19`/`R24`); `checklists/quality-gates.md` apresenta as regras em português simples.
 - **Quando usar:** revisão de 1 minuto antes de fechar uma spec ou requisito.
 
 ## Normas e Corpos de Referência Citados no Playbook
@@ -106,5 +106,5 @@ Termos usados para escrever exatamente o que o sistema deve fazer, sem ambiguida
 - **IREB CPRE:** certificação/currículo gratuito de Engenharia de Requisitos (com syllabus de elicitação em PT-BR v3.2).
 - **BABOK v3 / IIBA:** guia clássico de Análise de Negócios (o IIBA também oferece glossário gratuito em PT-BR).
 - **Volere, `req42` e `REQ4ARC`:** frameworks práticos usados como inspiração para manter visão, glossário, RNFs e arquitetura alinhados sem burocracia pesada.
-- **Onde aparecem no kit:** `PLAYBOOK.md`, `docs/04-ARCHITECTURE.md`, `checklists/quality-gates.md`.
+- **Onde aparecem no kit:** `PLAYBOOK.md` (apenas como referência conceitual; os templates operacionais evitam códigos de norma).
 - **Quando usar:** apenas como leitura de aprofundamento quando quiser ir além do template.

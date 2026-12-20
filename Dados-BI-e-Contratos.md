@@ -35,7 +35,7 @@ Termos do módulo opcional `docs/data/`. Se o seu projeto for apenas um app/site
 ## Kimball Bus Matrix e Design Tip #110
 - **O que é:** **Matriz Bus** (Ralph Kimball) é uma tabela que cruza **processos de negócio** (linhas) com **dimensões compartilhadas** (colunas) para planejar um DW em pedaços consistentes. O **Design Tip #110** (Margy Ross) resume boas práticas de entrevistas de BI: pergunte sobre **decisões de negócio**, nunca peça "uma lista de campos".
 - **Exemplo:** em vez de perguntar *"quais colunas você quer?"*, pergunte *"que decisão você toma quando olha esse número?"*.
-- **Onde aparece no kit:** `docs/data/bus-matrix.md`, `docs/discovery/interview-script.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (créditos do método); `docs/data/bus-matrix.md` e `docs/discovery/interview-script.md` aplicam diretamente em português simples.
 - **Quando usar:** no início de projetos de DW/BI.
 
 ## Tabela Fato
@@ -47,13 +47,13 @@ Termos do módulo opcional `docs/data/`. Se o seu projeto for apenas um app/site
 ## Dimensão Conformada
 - **O que é:** tabela de **contexto/filtro** (normalmente `dim_*` — quem, o quê, onde, quando) compartilhada com o **mesmo significado e chaves** em várias tabelas fato.
 - **Exemplo:** `dim_cliente` e `dim_tempo` usadas tanto em `fct_pedidos` quanto em `fct_chamados`, garantindo que "mês" e "cliente" batam nos dois relatórios.
-- **Onde aparece no kit:** `docs/data/bus-matrix.md`.
+- **Onde aparece no kit:** `docs/data/bus-matrix.md` (`fct_pedidos` = 1 pedido consolidado), alinhado ao STTM e ao contrato ODCS.
 - **Quando usar:** para evitar relatórios com totais que nunca fecham entre áreas.
 
 ## Grão (*Grain*)
 - **O que é:** o que **exatamente uma linha** da tabela (ou cálculo) representa.
 - **Exemplo:** em `fct_pedidos`, faz diferença enorme se 1 linha é *"1 pedido inteiro"* ou *"1 item dentro do pedido"* — somar o valor do pedido no grão de item duplica a receita!
-- **Onde aparece no kit:** `docs/data/bus-matrix.md`.
+- **Onde aparece no kit:** `docs/data/bus-matrix.md` (`fct_pedidos` = 1 pedido consolidado), alinhado ao STTM e ao contrato ODCS.
 - **Quando usar:** obrigatório declarar antes de criar qualquer tabela fato ou KPI.
 
 ## KPI (e os 4 tipos)
@@ -68,7 +68,7 @@ Termos do módulo opcional `docs/data/`. Se o seu projeto for apenas um app/site
 ## MetricFlow
 - **O que é:** motor aberto (usado na camada semântica do `dbt`) que define fórmulas de KPIs em arquivos YAML versionados no Git, garantindo uma única fonte de verdade.
 - **Exemplo:** o bloco de ficha de KPI em `docs/data/bus-matrix.md` segue a mesma lógica do MetricFlow sem obrigar a instalar o dbt.
-- **Onde aparece no kit:** `docs/data/bus-matrix.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `PLAYBOOK.md` (referência de camada semântica); `docs/data/bus-matrix.md` traz a ficha de KPI em português simples.
 - **Quando usar:** quando houver risco de divergência de métricas entre painéis e planilhas.
 
 ## Regra de Borda
@@ -80,7 +80,7 @@ Termos do módulo opcional `docs/data/`. Se o seu projeto for apenas um app/site
 ## STTM e Example In / Example Out
 - **O que é:** *Source-to-Target Mapping* — tabela que mapeia cada coluna do **destino** (de onde vem na origem, regra de transformação, valor se nulo e responsável). **Começa sempre pelo destino** para não esquecer campos obrigatórios. **Example In / Example Out** mostra um dado real antes e depois da regra.
 - **Exemplo:** `example_in = 15990` (centavos) → regra `/ 100.0` → `example_out = 159.90` (reais).
-- **Onde aparece no kit:** `docs/data/sttm-template.csv`, `checklists/quality-gates.md`, `PLAYBOOK.md`.
+- **Onde aparece no kit:** `docs/data/sttm-template.csv` (com as 4 colunas completas de `fct_pedidos`, sem `default_if_null` contradizendo o contrato), `checklists/quality-gates.md`, `PLAYBOOK.md`.
 - **Quando usar:** Nível 3, em migrações e pipelines ETL/ELT.
 
 ## RFC 4180
@@ -93,6 +93,8 @@ Termos do módulo opcional `docs/data/`. Se o seu projeto for apenas um app/site
 - **O que é:** *Open Data Contract Standard* (mantido pelo projeto Bitol na Linux Foundation) — padrão aberto em YAML que formaliza o "contrato" de uma tabela: dono (`team`), colunas (`schema`), testes de qualidade (`quality`) e **SLA** (*Service Level Agreement* — acordos de serviço):
   - **`latency` / *freshness*:** atraso máximo aceitável dos dados (ex.: atualizados em até 24h).
   - **`availability`:** percentual de tempo em que o dataset está disponível (ex.: `99.5%`).
+  - **Regras por coluna:** declare checagens como `nullValues` e `invalidValues` (com `arguments.validValues`) **dentro de `schema[].properties[].quality[]`** — não use `column:` no nível da tabela (`schema[].quality[]` fica para regras SQL da tabela inteira).
+  - **Validação local:** `just check` valida as regras estruturais offline e executa `datacontract lint` automaticamente se a CLI estiver instalada (`just check --strict-odcs` exige a CLI).
   - ***Deprecated* (descontinuado):** aviso de que um padrão/campo antigo não deve mais ser usado — a antiga *Data Contract Specification* (`datacontract-specification.com`) foi oficialmente descontinuada em favor do `ODCS v3.2.0`.
 - **Onde aparece no kit:** `docs/data/data-contract-template.yaml`, `docs/04-ARCHITECTURE.md`, `checklists/quality-gates.md`, `PLAYBOOK.md`.
 - **Quando usar:** Nível 3, sempre que outra pessoa ou relatório depender de uma tabela sua.

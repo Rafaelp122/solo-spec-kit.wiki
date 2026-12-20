@@ -7,7 +7,7 @@
 | **80/20 (Heurística)** | Priorizar os ~20% de esforço que entregam ~80% do valor real. | [Domínio e Fatiamento](Dominio-e-Fatiamento#heurística-8020) |
 | **ADR** | Registro curto de uma decisão técnica difícil de desfazer e seu porquê. | [Arquitetura e ADRs](Arquitetura-e-ADRs#adr) |
 | **Agent Skill (`SKILL.md`)** | Guia sob demanda em `.agents/skills/` para orientar agentes de IA no fluxo do kit. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
-| **`AGENTS.md`** | Arquivo de regras do projeto lido automaticamente por agentes de IA. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
+| **`AGENTS.md`** | Arquivo de regras do projeto suportado em versões recentes de Antigravity, Codex, Gemini CLI, Cursor e Copilot CLI. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **Amnésia arquitetural** | Esquecer meses depois por que uma regra ou escolha técnica foi feita. | [Fundamentos e Escopo](Fundamentos-e-Escopo#amnésia-arquitetural) |
 | **API** | Interface para sistemas trocarem dados pela rede. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **append-only** | Histórico onde só se adiciona novo registro (nunca apaga/reescreve aceitos). | [Arquitetura e ADRs](Arquitetura-e-ADRs#ciclo-de-status-e-append-only) |
@@ -27,16 +27,16 @@
 | **BR / EX / P (IDs)** | Prefixos para *Business Rule*, *Exceção* e *Pergunta em aberto*. | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#prefixos-de-id-br-001-ex-01-p-01) |
 | **Brownfield** | Projeto sobre um sistema legado já existente (oposto de *greenfield*). | [Domínio e Fatiamento](Dominio-e-Fatiamento#brownfield-e-feature-parity) |
 | **CI/CD** | Automação de testes e publicação a cada alteração no repositório. | [Fundamentos e Escopo](Fundamentos-e-Escopo#cicd) |
-| **CLI / `justfile`** | Comandos de terminal e atalhos executados via `just`. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
+| **CLI / `justfile`** | Atalhos executados via `just` (ou `python3 scripts/solo_kit.py`): `init-*`, `new-adr`, `new-spec`, `new-dmn` e `check`. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **Colisão semântica** | Mesma palavra com sentidos diferentes em áreas diferentes. | [Domínio e Fatiamento](Dominio-e-Fatiamento#colisão-semântica) |
 | **Commit / PR** | Registro de mudança no Git / pedido de revisão no GitHub. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
-| **Confirmation** | Como verificar se uma decisão de ADR continua valendo na prática. | [Arquitetura e ADRs](Arquitetura-e-ADRs#confirmation) |
+| **Confirmation** | Como verificar se uma decisão de ADR continua valendo na prática. | [Arquitetura e ADRs](Arquitetura-e-ADRs#confirmation-como-verificar) |
 | **Contextive** | Ferramenta aberta para glossário de domínio em YAML na IDE. | [Domínio e Fatiamento](Dominio-e-Fatiamento#contextive) |
 | **Contextual Inquiry** | Observar a pessoa trabalhando de verdade fazendo perguntas curtas. | [Domínio e Fatiamento](Dominio-e-Fatiamento#contextual-inquiry--shadowing) |
 | **CSV** | Planilha em texto simples separada por vírgulas. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **Data Profiling** | Checar os dados reais da origem antes de escrever regras. | [Dados, BI e Contratos](Dados-BI-e-Contratos#data-profiling) |
 | **DDD** | *Domain-Driven Design* — projetar partindo da linguagem e fronteiras do negócio. | [Domínio e Fatiamento](Dominio-e-Fatiamento#ddd) |
-| **Decision Drivers** | Requisitos ou RNFs que motivam a escolha em um ADR. | [Arquitetura e ADRs](Arquitetura-e-ADRs#decision-drivers) |
+| **Decision Drivers** | Requisitos ou RNFs que motivam a escolha em um ADR. | [Arquitetura e ADRs](Arquitetura-e-ADRs#decision-drivers-motivadores) |
 | **deprecated** | Algo antigo oficialmente descontinuado (ex.: spec antiga de data contract). | [Dados, BI e Contratos](Dados-BI-e-Contratos#odcs-v320-sla-freshnesslatency-availability-deprecated) |
 | **Design Tip #110** | Dicas Kimball para entrevistas de BI focadas em decisões de negócio. | [Dados, BI e Contratos](Dados-BI-e-Contratos#kimball-bus-matrix-e-design-tip-110) |
 | **Dimensão conformada** | Tabela de contexto (`dim_*`) compartilhada com mesmo sentido entre fatos. | [Dados, BI e Contratos](Dados-BI-e-Contratos#dimensão-conformada) |
@@ -65,9 +65,10 @@
 | **Icebox** | Estacionamento de ideias boas deixadas para depois da v1. | [Fundamentos e Escopo](Fundamentos-e-Escopo#icebox) |
 | **IDE** | Editor de código completo (ex.: VS Code). | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **IIBA** | Instituto internacional autor do BABOK Guide. | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#normas-e-corpos-de-referência-citados-no-playbook) |
-| **INCOSE GtWR v4** | Guia de escrita de requisitos claros (R1, R19, R24 e palavras vagas). | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#incose-gtwr-v4) |
+| **INCOSE GtWR v4** | Guia de escrita de requisitos claros (créditos no `PLAYBOOK.md`; regras em PT-BR nos checklists). | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#incose-gtwr-v4) |
 | **Invariante declarativa** | Regra de negócio que sempre vale, escrita sem passos de código. | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#rulespeak-e-invariante-declarativa) |
 | **INVEST** | Checklist para fatias verticais: *Independent, Negotiable, Valuable, Estimable, Small, Testable*. | [Domínio e Fatiamento](Dominio-e-Fatiamento#invest-e-smart) |
+| **Issue Forms (`.yml`)** | Formulários YAML do GitHub (`vertical-slice.yml`, `spike.yml`) com campos obrigatórios. | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **IREB CPRE** | Currículo aberto de Engenharia de Requisitos (com PDF em PT-BR). | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#normas-e-corpos-de-referência-citados-no-playbook) |
 | **ISO/IEC 25010:2023** | Norma com 9 características de qualidade de software (base dos RNFs). | [Arquitetura e ADRs](Arquitetura-e-ADRs#categorias-isoiec-250102023-usadas-no-template) |
 | **ISO/IEC/IEEE 29148:2018** | Norma internacional vigente de Engenharia de Requisitos. | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#normas-e-corpos-de-referência-citados-no-playbook) |
@@ -86,12 +87,13 @@
 | **MVP** | Menor versão utilizável que já entrega valor real. | [Fundamentos e Escopo](Fundamentos-e-Escopo#mvp) |
 | **NN/g** | *Nielsen Norman Group* — referência em entrevistas e usabilidade. | [Domínio e Fatiamento](Dominio-e-Fatiamento#nng) |
 | **Non-Goals** | O que explicitamente **não** entra na versão atual. | [Fundamentos e Escopo](Fundamentos-e-Escopo#non-goals) |
-| **ODCS v3.2.0** | Padrão aberto atual (YAML) para contratos de dados (substitui spec antiga). | [Dados, BI e Contratos](Dados-BI-e-Contratos#odcs-v320-sla-freshnesslatency-availability-deprecated) |
+| **ODCS v3.2.0** | Padrão YAML para contratos de dados (regras de coluna em `properties[].quality[]`). | [Dados, BI e Contratos](Dados-BI-e-Contratos#odcs-v320-sla-freshnesslatency-availability-deprecated) |
 | **OpenAPI** | Formato padrão para documentar APIs HTTP/REST. | [Arquitetura e ADRs](Arquitetura-e-ADRs#openapi-v3132-e-asyncapi-v3x) |
 | **OpenLineage** | Padrão aberto para rastrear linhagem automática entre pipelines de dados. | [Dados, BI e Contratos](Dados-BI-e-Contratos#openlineage) |
 | **Overengineering** | Complexidade técnica prematura para problemas que ainda não existem. | [Fundamentos e Escopo](Fundamentos-e-Escopo#overengineering) |
 | **p95** | Tempo dentro do qual respondem 95% das requisições. | [Arquitetura e ADRs](Arquitetura-e-ADRs#p95) |
 | **PRD** | Documento enxuto de visão e escopo de produto (*Product Requirements Document*). | [Fundamentos e Escopo](Fundamentos-e-Escopo#prd) |
+| **PR Template** | Checklist automático de Gate 6 ao abrir Pull Request (`.github/PULL_REQUEST_TEMPLATE.md`). | [Home](Home#noções-básicas-de-arquivos-e-git-para-quem-está-começando) |
 | **Quality Gate** | Checklist binário de saída antes de passar à próxima etapa. | [Fundamentos e Escopo](Fundamentos-e-Escopo#quality-gate) |
 | **Regra de borda** | Decisão explícita para nulos, fusos, estornos e casos extremos. | [Dados, BI e Contratos](Dados-BI-e-Contratos#regra-de-borda) |
 | **Regra dos "3 meses"** | Só crie ADR se precisar lembrar o porquê daqui a 90 dias. | [Arquitetura e ADRs](Arquitetura-e-ADRs#regra-dos-3-meses) |
@@ -100,8 +102,9 @@
 | **Riscos e Premissas** | O que pode dar errado (*risco*) e o que se assume como verdade (*premissa*). | [Fundamentos e Escopo](Fundamentos-e-Escopo#riscos-e-premissas) |
 | **RNF** | Requisito Não Funcional — custo, segurança, backup, desempenho e manutenção. | [Arquitetura e ADRs](Arquitetura-e-ADRs#rnf-requisitos-não-funcionais-de-sobrevivência) |
 | **RPO / RTO** | Máximo de dados aceitável perder (`RPO`) e tempo máximo fora do ar (`RTO`). | [Arquitetura e ADRs](Arquitetura-e-ADRs#rpo-e-rto) |
-| **RTM** | Matriz de rastreabilidade requisito → teste (aqui, os próprios testes). | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#rtm-e-rtm-viva) |
+| **RTM** | Rastreabilidade requisito → teste feita pela própria suíte automatizada (conceito no `PLAYBOOK.md`). | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#rtm-e-rtm-viva) |
 | **RuleSpeak** | Estilo declarativo para escrever regras de negócio padronizadas. | [Especificação, Regras e Qualidade](Especificacao-Regras-e-Qualidade#rulespeak-e-invariante-declarativa) |
+| **Runbook Mínimo** | Bloco pós-deploy em `04-ARCHITECTURE.md` (deploy, envs, backup/restore e alertas). | [Arquitetura e ADRs](Arquitetura-e-ADRs#runbook-mínimo) |
 | **Scope Creep** | Crescimento descontrolado do escopo por ideias extras no meio do projeto. | [Fundamentos e Escopo](Fundamentos-e-Escopo#scope-creep) |
 | **Shadowing** | Acompanhar o usuário executando tarefas reais (parte do *Contextual Inquiry*). | [Domínio e Fatiamento](Dominio-e-Fatiamento#contextual-inquiry--shadowing) |
 | **SLA** | Acordo de serviço mensurável (ex.: atraso máximo ou disponibilidade). | [Dados, BI e Contratos](Dados-BI-e-Contratos#odcs-v320-sla-freshnesslatency-availability-deprecated) |
