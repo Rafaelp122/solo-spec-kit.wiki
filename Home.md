@@ -38,7 +38,7 @@ Você **não** precisa ler tudo antes de programar. Siga o nível do seu projeto
 
 | Termo | Explicação simples |
 | --- | --- |
-| **Agent Skill (`SKILL.md`)** | Guia modular em `.agents/skills/<nome>/SKILL.md` que a IA carrega sob demanda para executar tarefas específicas (inicialização, Issue, spec/DMN, ADR, contrato de dados ou fechamento Gate 6 com `just check`). |
+| **Agent Skill (`SKILL.md`)** | Skill única em `.agents/skills/solo-spec-kit/SKILL.md` com guias modulares em `references/` que a IA carrega conforme o cenário (inicialização, Issue, spec/DMN, ADR, contrato de dados ou fechamento Gate 6 com `just check`). |
 | **`AGENTS.md`** | Arquivo na raiz com regras do projeto suportado em versões recentes de Antigravity, Codex, Gemini CLI, Cursor e Copilot CLI. Versões antigas ou configs específicas podem usar arquivos-ponte (`GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md`). |
 | **API** | Interface que permite um sistema conversar com outro pela rede (ex.: o app pedir dados ao servidor). |
 | **Boilerplate** | Código repetitivo pronto que você copia para começar um projeto com um framework. Este kit **não** traz código/boilerplate — só documentação e o utilitário local `scripts/solo_kit.py`. |
